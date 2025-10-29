@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock E-Com | Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: #e9f2ff;
+    }
+
+    .products-section {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 200px;
+    }
+
+    .product img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .view-cart {
+      text-align: center;
+      margin: 30px;
+    }
+
+    .view-cart a {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2> Mock E-Com</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Welcome to Your Tech Store</h1>
+    <p>Shop top gadgets at great prices!</p>
+  </div>
+
+  <section class="products-section">
+    <h2>Featured Products</h2>
+    <div id="products" class="products"></div>
+  </section>
+
+  <div class="view-cart">
+    <a href="cart.html">Go to Cart</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Mock E-Com</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Wireless Mouse", price: 499, image: "mouse.png" },
+      { id: 2, name: "Keyboard", price: 1499, image: "keyboard.png" },
+      { id: 3, name: "USB-C Cable", price: 299, image: "cable.png" },
+    ];
+
+    let cart = [];
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(p => p.id === id);
+      existing ? existing.qty++ : cart.push({ ...item, qty: 1 });
+      alert(`${item.name} added to cart!`);
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+      products.forEach(p => {
+        container.innerHTML += `
+          <div class="product">
+            <img src="${p.image}" alt="${p.name}" />
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        `;
+      });
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
